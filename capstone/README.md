@@ -1,5 +1,5 @@
 # 📊 Capstone Project: Where Should an Economics Board Game Compete?
-**Author:** Prof. Hamilton | **Course:** Data Analytics Foundation (CompTIA Data+) | **Status:** 🟡 In Progress (Session 8 checkpoint)
+**Author:** Prof. Hamilton | **Course:** Data Analytics Foundation (CompTIA Data+) | **Status:** 🟡 In Progress (Session 8 checkpoint complete)
 
 **Notebook:** [`board_games_dataset.ipynb`](board_games_dataset.ipynb) &nbsp;
 <a href="https://colab.research.google.com/github/profhamilton3/DataAnalytics/blob/main/capstone/board_games_dataset.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
@@ -22,21 +22,26 @@ A small publisher has to decide how to position **Black Wall Street MVP (BWSMVP)
 * **Cleaning & Privacy Notes:**
   * `Rating Average` and `Complexity Average` were stored as comma-decimal text (`8,79`) and are converted to numbers. A complexity of 0 (no weight votes) is treated as missing.
   * `Domains` is missing on 10,159 rows (50%). A chi-square test shows this missingness is tied to lower ratings (χ² = 689.4, p < 0.001), so those rows are **kept and labeled `Unlabeled`**, not dropped.
-  * `Mechanics` is split into one 0/1 flag per mechanic. The `econ_trading` flag marks the comparable set: games that use Trading, Income, Loans, Market or Auction/Bidding.
-  * Zero values for `Play Time` and `Min Age` mean "not provided" and are set to missing. Exact duplicate rows are removed. Otherwise no rows are dropped.
+  * A complexity of 0 means no weight votes and is set to missing (426 rows).
+  * `Mechanics` is split into 182 0/1 flags, one per mechanic. 1,598 rows have no mechanics listed.
+  * Two comparable sets are defined from the mechanic flags:
+    * `econ_trading` (1,558 games): uses Trading, Income, Loans, Market or Auction/Bidding.
+    * `monopoly_style` (200 games): `econ_trading` plus Roll / Spin and Move. These are BWSMVP's closest design relatives. The rule catches 123 of the 143 roll-and-move "-opoly" titles; the misses are reskins tagged only with Roll / Spin and Move.
+  * Zero values for `Play Time` (556), `Min Age` (1,251) and `Max Players` (161) mean "not provided" and are set to missing.
+  * There are no duplicate rows or IDs. No rows are dropped.
   * The data holds game-level aggregates only, with no personal data.
   * The data dictionary is built in notebook Section 6.6 and saved as `bgg_data_dictionary.csv`.
 * **BWSMVP telemetry:** this appears only as an appendix and proof of concept (pilot, n = 10 games). It is reported descriptively and never tested statistically.
 
 ## 3. Key Business Questions
-1. **Group comparison:** How do ranked games that use economic and trading mechanics (`econ_trading`) compare with all other ranked games on Owned Users and Rating Average, split by Family and Strategy domain? *Decision: which shelf to aim for.*
+1. **Group comparison:** How do ranked games that use economic and trading mechanics (`econ_trading`) compare with all other ranked games on Owned Users and Rating Average, split by Family and Strategy domain? A second comparison isolates Monopoly-style games (`monopoly_style`). *Decision: which shelf to aim for.*
 2. **Relationship:** Within the comparable set, how does Complexity Average relate to ownership and rating, and where would BWSMVP's weight fall? *Decision: keep the rules light, or add depth.*
 3. **Trend / driver:** Since 2000, has the number of economic and trading games published per year grown, and has their median rating risen or fallen as supply grew? *Decision: is this a crowded lane or an open one?*
 
 ## 4. Capstone Progress Tracker
 - [x] **Session 101:** GitHub repository, README.md, and Google Colab set up
 - [x] **Sessions 5 to 7:** Dataset chosen, business questions, cleaning and EDA notebook
-- [ ] **Session 8 checkpoint:** Cleaning and data dictionary (notebook Section 6 is built; key counts still need recording here)
+- [x] **Session 8 checkpoint:** Cleaning and data dictionary (notebook Section 6, run on the full 20,343 rows)
 - [ ] **Sessions 8 to 10:** Descriptive statistics and hypothesis tests (Mann–Whitney U for Q1, Spearman correlation for Q2)
 - [ ] **Sessions 13 to 15:** Charts, segmentation, and BI dashboard link
 - [ ] **Before Session 17:** BWSMVP telemetry appendix (one game exported from the analytics dashboard)
@@ -49,7 +54,11 @@ A small publisher has to decide how to position **Black Wall Street MVP (BWSMVP)
 
 ## 6. Key Findings & Visuals
 * **Missing domains are not random.** Of the games with a domain label, 59% are rated above the median. Of the games without one, only 41% are (χ² = 689.4, df = 1). Dropping the unlabeled rows would bias every comparison toward better-rated games.
-* *(Add the Q1–Q3 findings and embedded .png charts in Sessions 9 to 15.)*
+* **Monopoly-style games are a headwind with hobbyist raters** (descriptive; tests come in Sessions 9–10). The 200 `monopoly_style` games have a median rating of 5.2, against 6.6 for economic games without roll-and-move. 56% of them sit in the bottom 10% of BGG rank, against 5%. Their median owned count is also lower: 221 against 540.
+* ***Monopoly* is the exception, not the rule.** It is rated 4.39 and ranked 20,337th of 20,343, yet it is the 64th most-owned game in the catalog (40,255 owners). Other Monopoly-style titles do not share that reach.
+* **The well-rated exceptions add depth to the roll.** The highest-rated Monopoly-style games (*Colosseum* 7.22, *Merchant of Venus* 7.14, *The Island of El Dorado* 6.81) have complexity of about 1.8–2.8. That is heavier than the group's median of 1.7. This is a lead for Q2.
+* **Limit:** BGG ownership counts hobbyists' collections, not retail or classroom sales. These data can't show whether families or schools buy Monopoly-style games. That question needs another source.
+* *(Add the Q1–Q3 test results and embedded .png charts in Sessions 9 to 15.)*
 
 ## 7. Executive Recommendations
 *(Add 3 data-backed actions in Sessions 17 to 18. The final recommendation will name BWSMVP's launch market and propose a classroom pilot as the next step for the education and licensing case.)*
