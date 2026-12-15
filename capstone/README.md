@@ -43,7 +43,8 @@ A small publisher has to decide how to position **Black Wall Street MVP (BWSMVP)
 - [x] **Sessions 5 to 7:** Dataset chosen, business questions, cleaning and EDA notebook
 - [x] **Session 8 checkpoint:** Cleaning and data dictionary (notebook Section 6, run on the full 20,343 rows)
 - [ ] **Sessions 8 to 10:** Descriptive statistics and hypothesis tests (Mann–Whitney U for Q1, Spearman correlation for Q2)
-- [ ] **Sessions 13 to 15:** Charts, segmentation, and BI dashboard link
+- [x] **Session 13 (built early):** Inferring missing domains from mechanics, as a sensitivity check (notebook Section 7)
+- [ ] **Sessions 13 to 15:** Charts, segmentation, Q1 rerun with inferred domains, and BI dashboard link
 - [ ] **Before Session 17:** BWSMVP telemetry appendix (one game exported from the analytics dashboard)
 - [ ] **Sessions 17 to 18:** Executive recommendations and final polish
 
@@ -55,9 +56,11 @@ A small publisher has to decide how to position **Black Wall Street MVP (BWSMVP)
 ## 6. Key Findings & Visuals
 * **Missing domains are not random.** Of the games with a domain label, 59% are rated above the median. Of the games without one, only 41% are (χ² = 689.4, df = 1). Dropping the unlabeled rows would bias every comparison toward better-rated games.
 * **Monopoly-style games are a headwind with hobbyist raters** (descriptive; tests come in Sessions 9–10). The 200 `monopoly_style` games have a median rating of 5.2, against 6.6 for economic games without roll-and-move. 56% of them sit in the bottom 10% of BGG rank, against 5%. Their median owned count is also lower: 221 against 540.
+* **Domain labels are thin for this group.** Only 39 of the 200 Monopoly-style games have a domain label. 87% of those 39 are Family or Children's games. A classifier trained on labeled games (notebook Section 7) places 148 of the 161 unlabeled ones in Family. That agrees with the labeled games, but it is a model's inference, not a label.
 * ***Monopoly* is the exception, not the rule.** It is rated 4.39 and ranked 20,337th of 20,343, yet it is the 64th most-owned game in the catalog (40,255 owners). Other Monopoly-style titles do not share that reach.
 * **The well-rated exceptions add depth to the roll.** The highest-rated Monopoly-style games (*Colosseum* 7.22, *Merchant of Venus* 7.14, *The Island of El Dorado* 6.81) have complexity of about 1.8–2.8. That is heavier than the group's median of 1.7. This is a lead for Q2.
 * **Limit:** BGG ownership counts hobbyists' collections, not retail or classroom sales. These data can't show whether families or schools buy Monopoly-style games. That question needs another source.
+* **Missing domains can be partly inferred.** Mechanics plus basic traits predict the domain group with 75% accuracy, against a 60% baseline, and 91% when the model is confident. Family is the weakest group (F1 0.56). The model is confident on only 21% of unlabeled games, so these inferences are used only to check Q1, never to replace `Domains`.
 * *(Add the Q1–Q3 test results and embedded .png charts in Sessions 9 to 15.)*
 
 ## 7. Executive Recommendations
