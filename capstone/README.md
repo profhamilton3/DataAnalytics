@@ -1,5 +1,8 @@
-# 📊 Capstone Project Board Game 
-**Author:** Prof. Hamilton | **Course:** Data Analytics Foundation (CompTIA Data+) | **Status:** 🟡 In Progress
+# 📊 Capstone Project: Where Should an Economics Board Game Compete?
+**Author:** Prof. Hamilton | **Course:** Data Analytics Foundation (CompTIA Data+) | **Status:** 🟡 In Progress (Session 8 checkpoint)
+
+**Notebook:** [`board_games_dataset.ipynb`](board_games_dataset.ipynb) &nbsp;
+<a href="https://colab.research.google.com/github/profhamilton3/DataAnalytics/blob/main/capstone/board_games_dataset.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
 
 ## 📑 Table of Contents
 1. [Project Overview & Business Problem](#1-project-overview--business-problem)
@@ -11,23 +14,32 @@
 7. [Executive Recommendations](#7-executive-recommendations)
 
 ## 1. Project Overview & Business Problem
-*(3 to 4 sentences: the business scenario, the decision-maker, and the decision this analysis informs.)*
+A small publisher has to decide how to position **Black Wall Street MVP (BWSMVP)**, a 2–5 player economics and trading game that plays in 15–20 minutes. The options are family retail, the hobby market, or education and licensing. The decision-maker is the BWSMVP publisher. BWSMVP's own gameplay data covers only 10 pilot games, which is too few to judge the market on its own. This analysis therefore uses 20,343 ranked BoardGameGeek games to find which segment and design attributes go with higher ownership and ratings among comparable games, to guide where BWSMVP launches first.
 
 ## 2. Dataset Description & Governance
-* **Source:** [Dataset name and link]
-* **Dimensions:** [X rows x Y columns]
-* **Cleaning & Privacy Notes:** *(missing-value handling, date formats, and confirmation that no PII is exposed)*
+* **Source:** [Board Games Dataset (andrewmvd), Kaggle](https://www.kaggle.com/datasets/andrewmvd/board-games), scraped from BoardGameGeek. The file is `bgg_dataset.csv`, which uses semicolons as separators.
+* **Dimensions:** 20,343 rows (one per ranked game) × 14 columns. It covers ranked games only, so unranked long-tail titles are excluded.
+* **Cleaning & Privacy Notes:**
+  * `Rating Average` and `Complexity Average` were stored as comma-decimal text (`8,79`) and are converted to numbers. A complexity of 0 (no weight votes) is treated as missing.
+  * `Domains` is missing on 10,159 rows (50%). A chi-square test shows this missingness is tied to lower ratings (χ² = 689.4, p < 0.001), so those rows are **kept and labeled `Unlabeled`**, not dropped.
+  * `Mechanics` is split into one 0/1 flag per mechanic. The `econ_trading` flag marks the comparable set: games that use Trading, Income, Loans, Market or Auction/Bidding.
+  * Zero values for `Play Time` and `Min Age` mean "not provided" and are set to missing. Exact duplicate rows are removed. Otherwise no rows are dropped.
+  * The data holds game-level aggregates only, with no personal data.
+  * The data dictionary is built in notebook Section 6.6 and saved as `bgg_data_dictionary.csv`.
+* **BWSMVP telemetry:** this appears only as an appendix and proof of concept (pilot, n = 10 games). It is reported descriptively and never tested statistically.
 
 ## 3. Key Business Questions
-1. **Group comparison:** How does [metric] compare across [segment A vs. segment B]?
-2. **Relationship:** What is the relationship between [variable X] and [variable Y]?
-3. **Trend / driver:** How does [outcome] change over [time / category]?
+1. **Group comparison:** How do ranked games that use economic and trading mechanics (`econ_trading`) compare with all other ranked games on Owned Users and Rating Average, split by Family and Strategy domain? *Decision: which shelf to aim for.*
+2. **Relationship:** Within the comparable set, how does Complexity Average relate to ownership and rating, and where would BWSMVP's weight fall? *Decision: keep the rules light, or add depth.*
+3. **Trend / driver:** Since 2000, has the number of economic and trading games published per year grown, and has their median rating risen or fallen as supply grew? *Decision: is this a crowded lane or an open one?*
 
 ## 4. Capstone Progress Tracker
 - [x] **Session 101:** GitHub repository, README.md, and Google Colab set up
-- [ ] **Sessions 5 to 7:** Dataset chosen, business questions, cleaning and EDA notebook
-- [ ] **Sessions 8 to 10:** Descriptive statistics and hypothesis tests
+- [x] **Sessions 5 to 7:** Dataset chosen, business questions, cleaning and EDA notebook
+- [ ] **Session 8 checkpoint:** Cleaning and data dictionary (notebook Section 6 is built; key counts still need recording here)
+- [ ] **Sessions 8 to 10:** Descriptive statistics and hypothesis tests (Mann–Whitney U for Q1, Spearman correlation for Q2)
 - [ ] **Sessions 13 to 15:** Charts, segmentation, and BI dashboard link
+- [ ] **Before Session 17:** BWSMVP telemetry appendix (one game exported from the analytics dashboard)
 - [ ] **Sessions 17 to 18:** Executive recommendations and final polish
 
 ## 5. Tools & Technologies Used
@@ -36,8 +48,8 @@
 * **Version control:** GitHub ([@profhamilton3](https://github.com/profhamilton3))
 
 ## 6. Key Findings & Visuals
-*(Add bullet insights and embedded .png charts in Sessions 8 to 15.)*
+* **Missing domains are not random.** Of the games with a domain label, 59% are rated above the median. Of the games without one, only 41% are (χ² = 689.4, df = 1). Dropping the unlabeled rows would bias every comparison toward better-rated games.
+* *(Add the Q1–Q3 findings and embedded .png charts in Sessions 9 to 15.)*
 
 ## 7. Executive Recommendations
-*(Add 3 data-backed actions in Sessions 17 to 18.)*
-optimization, or game-balance telemetry) and outline the Python/SQL data pipeline and modeling plan?
+*(Add 3 data-backed actions in Sessions 17 to 18. The final recommendation will name BWSMVP's launch market and propose a classroom pilot as the next step for the education and licensing case.)*
