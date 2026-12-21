@@ -1,5 +1,5 @@
 # 📊 Capstone Project: Where Should an Economics Board Game Compete?
-**Author:** Prof. Hamilton | **Course:** Data Analytics Foundation (CompTIA Data+) | **Status:** 🟡 In Progress (tests and presentation charts complete; dashboard next)
+**Author:** Prof. Hamilton | **Course:** Data Analytics Foundation (CompTIA Data+) | **Status:** 🟡 In Progress (dashboard files and build guide ready; dashboard build next)
 
 **Notebook:** [`board_games_dataset.ipynb`](board_games_dataset.ipynb) &nbsp;
 <a href="https://colab.research.google.com/github/profhamilton3/DataAnalytics/blob/main/capstone/board_games_dataset.ipynb" target="_parent"><img src="https://colab.research.google.com/assets/colab-badge.svg" alt="Open In Colab"/></a>
@@ -45,13 +45,14 @@ A small publisher has to decide how to position **Black Wall Street MVP (BWSMVP)
 - [x] **Sessions 9 to 10:** Hypothesis tests for Q1–Q3, with effect sizes, Holm correction and sensitivity checks (notebook Section 8)
 - [x] **Session 13 (built early):** Inferring missing domains from mechanics, as a sensitivity check (notebook Section 7)
 - [x] **Sessions 13 to 15:** Presentation charts for Q1–Q3 (notebook Section 9) and Q1 rerun with inferred domains (Section 8.2)
-- [ ] **Sessions 13 to 15:** BI dashboard link (Looker Studio)
+- [x] **Sessions 13 to 15:** Dashboard-ready files (notebook Section 10, [`data/`](data/)) and [Data Studio build guide](DATA_STUDIO_GUIDE.md)
+- [ ] **Sessions 13 to 15:** BI dashboard link (Data Studio): *add the link here*
 - [ ] **Before Session 17:** BWSMVP telemetry appendix (one game exported from the analytics dashboard)
 - [ ] **Sessions 17 to 18:** Executive recommendations and final polish
 
 ## 5. Tools & Technologies Used
 * **Python (Google Colab):** pandas, numpy, seaborn, matplotlib, scipy, scikit-learn
-* **Other tools:** SQL, R / Posit Cloud, Looker Studio
+* **Other tools:** SQL, R / Posit Cloud, Data Studio (named Looker Studio until April 2026)
 * **Version control:** GitHub ([@profhamilton3](https://github.com/profhamilton3))
 
 ## 6. Key Findings & Visuals
